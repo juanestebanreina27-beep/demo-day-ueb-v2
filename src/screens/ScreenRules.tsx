@@ -10,7 +10,7 @@ const iconMap: Record<string, React.ReactNode> = {
   Trophy: <Trophy size={20} />,
 };
 
-const ruleVariants = {
+const ruleVariants: any = {
   hidden: { opacity: 0, x: -30 },
   visible: (i: number) => ({
     opacity: 1,
@@ -19,7 +19,7 @@ const ruleVariants = {
   }),
 };
 
-const criteriaVariants = {
+const criteriaVariants: any = {
   hidden: { opacity: 0, x: 30 },
   visible: (i: number) => ({
     opacity: 1,

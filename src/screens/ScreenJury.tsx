@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { JURORS } from '../data/content';
 import { Award, User } from 'lucide-react';
 
-const cardVariants = {
+const cardVariants: any = {
   hidden: { opacity: 0, y: 50, scale: 0.95 },
   visible: (i: number) => ({
     opacity: 1,
