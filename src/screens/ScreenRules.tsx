@@ -1,0 +1,158 @@
+import { motion } from 'framer-motion';
+import { RULES, CRITERIA } from '../data/content';
+import { Shuffle, Clock, MessageSquare, CheckCircle, Trophy, Scale, Target } from 'lucide-react';
+
+const iconMap: Record<string, React.ReactNode> = {
+  Shuffle: <Shuffle size={20} />,
+  Clock: <Clock size={20} />,
+  MessageSquare: <MessageSquare size={20} />,
+  CheckCircle: <CheckCircle size={20} />,
+  Trophy: <Trophy size={20} />,
+};
+
+const ruleVariants = {
+  hidden: { opacity: 0, x: -30 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.5, delay: 0.3 + i * 0.1, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
+
+const criteriaVariants = {
+  hidden: { opacity: 0, x: 30 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.5, delay: 0.3 + i * 0.12, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
+
+export default function ScreenRules() {
+  return (
+    <section className="screen-section flex items-center justify-center relative" id="screen-rules" style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 100%)' }}>
+      {/* Watermark */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-giant-watermark select-none pointer-events-none">
+        REGLAS
+      </div>
+
+      {/* Glow */}
+      <div className="absolute top-20 right-20 w-64 h-64 rounded-full opacity-20 animate-breathe pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(242,140,15,0.12) 0%, transparent 70%)' }} />
+
+      <div className="relative z-10 flex flex-col lg:flex-row items-start justify-center gap-8 px-8 w-full max-w-6xl h-full py-16">
+        {/* LEFT PANEL - Rules */}
+        <div className="flex-1 flex flex-col justify-center h-full">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-2"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-orange text-xs font-semibold text-orange-primary uppercase tracking-widest">
+              <Scale size={12} />
+              Reglas y Condiciones
+            </span>
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-4xl md:text-5xl font-bold text-text-dark mb-8 tracking-tight"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Reglas y Condiciones
+          </motion.h2>
+
+          <div className="space-y-3">
+            {RULES.map((rule, i) => (
+              <motion.div
+                key={i}
+                custom={i}
+                variants={ruleVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                className="flex items-start gap-4 p-4 rounded-xl glass hover:glass-orange transition-all duration-300 group"
+              >
+                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-orange-primary to-orange-mid flex items-center justify-center text-white shadow-md shadow-orange-primary/15 group-hover:shadow-orange-primary/30 transition-shadow">
+                  {iconMap[rule.icon] || <CheckCircle size={20} />}
+                </div>
+                <div>
+                  <span className="text-sm font-bold text-text-dark">{rule.label}:</span>
+                  <span className="text-sm text-text-mid ml-1">{rule.detail}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="hidden lg:block w-px h-[60%] my-auto bg-gradient-to-b from-transparent via-orange-primary/20 to-transparent" />
+
+        {/* RIGHT PANEL - Criteria */}
+        <div className="flex-1 flex flex-col justify-center h-full">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-2"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-orange text-xs font-semibold text-orange-primary uppercase tracking-widest">
+              <Target size={12} />
+              Criterios de Evaluación
+            </span>
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-4xl md:text-5xl font-bold text-text-dark mb-8 tracking-tight"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Criterios
+          </motion.h2>
+
+          <div className="space-y-5">
+            {CRITERIA.map((criterion, i) => (
+              <motion.div
+                key={i}
+                custom={i}
+                variants={criteriaVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                className="group"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-semibold text-text-dark">{criterion.label}</span>
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-primary/10 text-orange-primary">
+                    Evaluable
+                  </span>
+                </div>
+                <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                  <motion.div
+                    className="h-full rounded-full"
+                    style={{
+                      background: `linear-gradient(90deg, #F28C0F, #F27507, #F25D07)`,
+                    }}
+                    initial={{ width: '0%' }}
+                    whileInView={{ width: '100%' }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.2, delay: 0.5 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
