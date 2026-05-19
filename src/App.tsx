@@ -6,6 +6,7 @@ import { ambientAudio } from './hooks/useAudioController';
 // Screens
 import ScreenWelcome from './screens/ScreenWelcome';
 import ScreenAgenda from './screens/ScreenAgenda';
+import ScreenHubTeam from './screens/ScreenHubTeam';
 import ScreenJury from './screens/ScreenJury';
 import ScreenRules from './screens/ScreenRules';
 import ScreenWinner from './screens/ScreenWinner';
@@ -14,7 +15,7 @@ import ScreenWinner from './screens/ScreenWinner';
 import PitchTemplate from './components/PitchTemplate';
 import { PROJECTS } from './data/content';
 
-const TOTAL_SCREENS = 11;
+const TOTAL_SCREENS = 12;
 const SCROLL_SENSITIVITY = 1.2;
 
 export default function App() {
@@ -196,15 +197,18 @@ export default function App() {
         {/* Screen 2: Agenda */}
         <ScreenAgenda />
 
-        {/* Screen 3: Jury */}
+        {/* Screen 3: HUB Entrepreneurship Team */}
+        <ScreenHubTeam />
+
+        {/* Screen 4: Jury */}
         <ScreenJury />
 
-        {/* Screen 4: Rules & Criteria */}
+        {/* Screen 5: Rules & Criteria */}
         <ScreenRules />
 
-        {/* Screens 5-10: Pitch projects */}
+        {/* Screens 6-11: Pitch projects */}
         {PROJECTS.map((project, i) => (
-          <PitchTemplate key={project.id} project={project} screenIndex={i + 5} />
+          <PitchTemplate key={project.id} project={project} screenIndex={i + 6} />
         ))}
 
         {/* Screen 11: Winner */}

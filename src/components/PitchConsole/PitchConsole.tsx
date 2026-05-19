@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Square, Music, Timer, MessageSquare, VolumeX, Pause } from 'lucide-react';
 import { useAudioController, stopAllAudio } from '../../hooks/useAudioController';
-import { AUDIO_PATHS } from '../../data/content';
+import { AUDIO_PATHS, AUDIO_VOLUMES } from '../../data/content';
 
 type ConsoleState = 'idle' | 'walkup' | 'pitch' | 'timesup' | 'feedback' | 'feedback-done';
 
@@ -32,7 +32,7 @@ export default function PitchConsole({ groupNumber, entradaAudio }: PitchConsole
   // Walk-up: Play entrada audio
   const handleWalkup = useCallback(() => {
     setState('walkup');
-    walkupAudio.play(entradaAudio, { loop: false, volume: 0.8 });
+    walkupAudio.play(entradaAudio, { loop: false, volume: AUDIO_VOLUMES.walkup });
   }, [entradaAudio, walkupAudio]);
 
   // Start Pitch: 5-min countdown + background music loop
@@ -40,7 +40,7 @@ export default function PitchConsole({ groupNumber, entradaAudio }: PitchConsole
     clearTimer();
     setState('pitch');
     setTimeLeft(300);
-    pitchAudio.play(AUDIO_PATHS.pitchLoop, { loop: true, volume: 0.3 });
+    pitchAudio.play(AUDIO_PATHS.pitchLoop, { loop: true, volume: AUDIO_VOLUMES.pitchLoop });
 
     timerRef.current = setInterval(() => {
       setTimeLeft((prev) => {
@@ -48,7 +48,7 @@ export default function PitchConsole({ groupNumber, entradaAudio }: PitchConsole
           clearTimer();
           setState('timesup');
           pitchAudio.stop();
-          sfxAudio.play(AUDIO_PATHS.sfxTimesUp, { loop: false, volume: 0.9 });
+          sfxAudio.play(AUDIO_PATHS.sfxTimesUp, { loop: false, volume: AUDIO_VOLUMES.sfxTimesUp });
           return 0;
         }
         return prev - 1;
@@ -61,7 +61,7 @@ export default function PitchConsole({ groupNumber, entradaAudio }: PitchConsole
     clearTimer();
     setState('feedback');
     setFeedbackTime(300);
-    feedbackAudioCtrl.play(AUDIO_PATHS.deliberationLoop, { loop: true, volume: 0.25 });
+    feedbackAudioCtrl.play(AUDIO_PATHS.deliberationLoop, { loop: true, volume: AUDIO_VOLUMES.deliberationLoop });
 
     timerRef.current = setInterval(() => {
       setFeedbackTime((prev) => {
@@ -298,7 +298,7 @@ export default function PitchConsole({ groupNumber, entradaAudio }: PitchConsole
               clearTimer();
               pitchAudio.stop();
               setState('timesup');
-              sfxAudio.play(AUDIO_PATHS.sfxTimesUp, { loop: false, volume: 0.9 });
+              sfxAudio.play(AUDIO_PATHS.sfxTimesUp, { loop: false, volume: AUDIO_VOLUMES.sfxTimesUp });
               setTimeLeft(0);
             }}
             className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-intense text-white text-sm font-semibold shadow-lg"

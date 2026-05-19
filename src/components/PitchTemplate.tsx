@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Users, ImageIcon } from 'lucide-react';
+import { Users } from 'lucide-react';
 import PitchConsole from './PitchConsole/PitchConsole';
 import type { PitchProject } from '../data/content';
 
@@ -77,77 +77,54 @@ export default function PitchTemplate({ project, screenIndex }: PitchScreenProps
           {project.name}
         </motion.h2>
 
-        {/* Glass card with two columns */}
+        {/* Glass card with two columns: Team & Console */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="glass-strong rounded-3xl p-6 md:p-8 w-full grid grid-cols-1 md:grid-cols-2 gap-6"
+          className="glass-strong rounded-3xl p-6 md:p-10 w-full grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center"
         >
-          {/* Left column: Team + Console */}
-          <div className="flex flex-col gap-5">
-            {/* Team members */}
-            <div>
-              <div className="flex items-center gap-2 mb-3">
-                <Users size={16} className="text-orange-primary" />
-                <span className="text-xs font-bold uppercase tracking-widest text-orange-primary">
-                  {project.tag}
-                </span>
-              </div>
-              <ul className="space-y-2">
-                {project.members.map((member, i) => (
-                  <motion.li
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.4 + i * 0.08 }}
-                    className="flex items-center gap-3 text-sm text-text-dark"
-                  >
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-orange-primary/15 to-orange-mid/10 flex items-center justify-center text-[10px] font-bold text-orange-primary flex-shrink-0">
-                      {member.name.charAt(0)}
-                    </div>
-                    {member.name}
-                  </motion.li>
-                ))}
-              </ul>
+          {/* Left column: Team members */}
+          <div className="flex flex-col h-full justify-center">
+            <div className="flex items-center gap-3 mb-6">
+              <Users size={24} className="text-orange-primary" />
+              <span className="text-sm font-bold uppercase tracking-widest text-orange-primary">
+                {project.tag}
+              </span>
             </div>
-
-            {/* PitchConsole */}
-            <PitchConsole
-              groupNumber={project.id}
-              entradaAudio={project.audioEntrada}
-            />
+            <ul className="space-y-4">
+              {project.members.map((member, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.4 + i * 0.08 }}
+                  className="flex items-center gap-4 text-base md:text-lg text-text-dark font-medium"
+                >
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-primary/15 to-orange-mid/10 flex items-center justify-center text-sm font-bold text-orange-primary flex-shrink-0 shadow-sm border border-orange-primary/10">
+                    {member.name.charAt(0)}
+                  </div>
+                  {member.name}
+                </motion.li>
+              ))}
+            </ul>
           </div>
 
-          {/* Right column: Product image / video placeholder */}
-          <div className="flex flex-col gap-4">
-            <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200/50 flex items-center justify-center group">
-              <img
-                src={project.productImage}
-                alt={`Producto ${project.name}`}
-                className="absolute inset-0 w-full h-full object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
+          {/* Right column: PitchConsole */}
+          <div className="flex flex-col items-center md:items-end w-full h-full justify-between">
+            <div className="w-full flex justify-end">
+              <PitchConsole
+                groupNumber={project.id}
+                entradaAudio={project.audioEntrada}
               />
-              {/* Placeholder fallback */}
-              <div className="flex flex-col items-center justify-center text-gray-300 z-10">
-                <ImageIcon size={48} className="mb-2" />
-                <span className="text-xs text-gray-400 font-medium">
-                  {project.productImage}
-                </span>
-                <span className="text-[10px] text-gray-300 mt-1">
-                  Imagen / Video del Producto
-                </span>
-              </div>
             </div>
-
+            
             {/* Project number decorative */}
-            <div className="text-right">
+            <div className="mt-8 md:mt-auto w-full text-center md:text-right">
               <span
-                className="text-8xl font-bold opacity-[0.04] leading-none select-none"
+                className="text-8xl lg:text-9xl font-bold opacity-[0.04] leading-none select-none"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 0{project.id}

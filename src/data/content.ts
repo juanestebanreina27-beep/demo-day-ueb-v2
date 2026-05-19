@@ -18,6 +18,34 @@ export interface Juror {
   image: string;
 }
 
+export interface HubMember {
+  name: string;
+  role: string;
+  description: string;
+  image: string;
+}
+
+export const HUB_MEMBERS: HubMember[] = [
+  {
+    name: 'América Castiblanco',
+    role: 'Coordinadora del Área de Emprendimiento',
+    description: 'Innovación, desarrollo empresarial y brokering tecnológico. 18 años de experiencia. Fue Vicepresidenta de Emprendimiento de iNNpulsa Colombia y COO de SEED MG en Brasil. Experta en construcción de culturas organizacionales para fortalecer ecosistemas de innovación.',
+    image: '/assets/img/hub_1.jpg',
+  },
+  {
+    name: 'Integrante HUB 2',
+    role: 'Auxiliar de Emprendimiento',
+    description: 'Administradora de empresas con énfasis en mercadeo; con más de 6 años de experiencia en gestión administrativa y gerencial. Liderazgo, gestión de procesos y comunicación asertiva enfocada en resultados.',
+    image: '/assets/img/hub_2.jpg',
+  },
+  {
+    name: 'Integrante HUB 3',
+    role: 'Practicante del Área de Emprendimiento',
+    description: 'Estudiante de marketing y transformación digital, productor musical e ingeniero de sonido con más de 6 años de experiencia en medios audiovisuales.',
+    image: '/assets/img/hub_3.jpg',
+  },
+];
+
 export const JURORS: Juror[] = [
   {
     name: 'Juan Pablo Carreño',
@@ -125,7 +153,7 @@ export const PROJECTS: PitchProject[] = [
 ];
 
 export const AGENDA_ITEMS = [
-  'Bienvenida',
+  'Bienvenida del Área de Emprendimiento del HUB',
   'Equipo de jurados',
   'Reglas y condiciones',
   'Criterios de evaluación',
@@ -156,4 +184,48 @@ export const AUDIO_PATHS = {
   sfxTimesUp: '/assets/audio/sfx_times_up.mp3',
   ambientLoop: '/assets/audio/ambient_loop.mp3',
   winnerReveal: '/assets/audio/winner_reveal.mp3',
+};
+
+// ============================================================
+// 🎚️ VOLÚMENES — Ajusta cada pista de 0.0 (silencio) a 1.0 (máximo)
+//    fadeInMs  → duración del fade-in  en milisegundos
+//    fadeOutMs → duración del fade-out en milisegundos
+//
+//  CONTEXTO DE CADA MOMENTO:
+//  ─────────────────────────────────────────────────────────
+//  • ambientLoop     → Nadie habla, solo navegación entre pantallas.
+//                       Suave para crear atmósfera sin cansar.
+//  • walkup          → Grupo caminando al escenario, nadie habla,
+//                       momento de hype. Puede sonar con presencia.
+//  • pitchLoop       → ⚠️ GENTE HABLANDO (presentación del pitch).
+//                       Casi imperceptible, solo para llenar silencios.
+//  • sfxTimesUp      → Alerta corta de "se acabó el tiempo".
+//                       Notoria pero sin asustar, dura pocos segundos.
+//  • deliberationLoop → ⚠️ JURADOS HABLANDO (retroalimentación).
+//                       Muy bajita, no debe competir con las voces.
+//  • winnerReveal    → Momento épico, nadie habla al inicio.
+//                       Alta energía y celebración.
+// ============================================================
+export const AUDIO_VOLUMES = {
+  // 🔈 Navegación entre pantallas — nadie habla, ambiente suave
+  ambientLoop: 0.18,
+
+  // 🎶 Entrada al escenario — nadie habla, momento de energía
+  walkup: 0.75,
+
+  // 🎤 PITCH EN CURSO — gente hablando, casi imperceptible
+  pitchLoop: 0.08,
+
+  // ⏰ Alerta de tiempo — corta y clara, sin ser agresiva
+  sfxTimesUp: 0.65,
+
+  // 💬 JURADOS DANDO FEEDBACK — gente hablando, muy bajita
+  deliberationLoop: 0.10,
+
+  // 🏆 Revelación del ganador — momento épico, alta energía
+  winnerReveal: 0.85,
+
+  // ⏱️ Duración de las transiciones (en milisegundos)
+  fadeInMs: 2000,    // 2 segundos — entrada gradual y suave
+  fadeOutMs: 1500,   // 1.5 segundos — salida gentil sin cortes
 };

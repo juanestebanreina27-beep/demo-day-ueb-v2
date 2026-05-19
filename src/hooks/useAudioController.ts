@@ -1,36 +1,87 @@
 import { useRef, useCallback, useEffect } from 'react';
-import { AUDIO_PATHS } from '../data/content';
+import { AUDIO_PATHS, AUDIO_VOLUMES } from '../data/content';
 
-// Global registry to enforce "never overlap two audio tracks"
+// ============================================================
+// FADE UTILITY — smooth volume transitions using requestAnimationFrame
+// ============================================================
+function fadeVolume(
+  audio: HTMLAudioElement,
+  from: number,
+  to: number,
+  durationMs: number,
+  onComplete?: () => void
+): () => void {
+  const startTime = performance.now();
+  let rafId: number;
+
+  const tick = (now: number) => {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / durationMs, 1);
+    // Ease-out cubic for smoother feel
+    const eased = 1 - Math.pow(1 - progress, 3);
+    audio.volume = Math.max(0, Math.min(1, from + (to - from) * eased));
+
+    if (progress < 1) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      audio.volume = Math.max(0, Math.min(1, to));
+      onComplete?.();
+    }
+  };
+
+  rafId = requestAnimationFrame(tick);
+
+  // Return a cancel function
+  return () => cancelAnimationFrame(rafId);
+}
+
+// ============================================================
+// GLOBAL REGISTRY — enforce "one foreground audio at a time"
+// ============================================================
 const activeAudios: Set<HTMLAudioElement> = new Set();
+let activeFadeCancel: (() => void) | null = null;
 
-// --- AMBIENT AUDIO MANAGER ---
+// ============================================================
+// AMBIENT AUDIO MANAGER — background music with auto-ducking
+// ============================================================
 class AmbientManager {
   audio: HTMLAudioElement | null = null;
   isMutedByUser: boolean = false;
   isPlaying: boolean = false;
-  fadeInterval: ReturnType<typeof setInterval> | null = null;
-  targetVolume: number = 0.25;
+  private cancelFade: (() => void) | null = null;
+
+  get targetVolume() {
+    return AUDIO_VOLUMES.ambientLoop;
+  }
 
   init() {
     if (this.audio) return;
     this.audio = new Audio(AUDIO_PATHS.ambientLoop);
     this.audio.loop = true;
-    this.audio.volume = this.targetVolume;
+    this.audio.volume = 0;
   }
 
   play() {
     if (!this.audio) this.init();
     if (this.isMutedByUser || activeAudios.size > 0) return;
-    
+
     this.isPlaying = true;
     this.audio?.play().catch(e => console.warn("Ambient play blocked:", e));
-    this.fadeIn();
+    // Fade in
+    this.cancelCurrentFade();
+    if (this.audio) {
+      this.cancelFade = fadeVolume(this.audio, 0, this.targetVolume, AUDIO_VOLUMES.fadeInMs);
+    }
   }
 
   pause() {
     this.isPlaying = false;
-    this.fadeOut();
+    this.cancelCurrentFade();
+    if (this.audio) {
+      this.cancelFade = fadeVolume(this.audio, this.audio.volume, 0, AUDIO_VOLUMES.fadeOutMs, () => {
+        this.audio?.pause();
+      });
+    }
   }
 
   toggleMute() {
@@ -42,65 +93,53 @@ class AmbientManager {
     }
   }
 
-  fadeIn() {
-    if (!this.audio) return;
-    if (this.fadeInterval) clearInterval(this.fadeInterval);
-    
-    this.audio.volume = 0;
-    let vol = 0;
-    this.fadeInterval = setInterval(() => {
-      vol += 0.01;
-      if (vol >= this.targetVolume) {
-        if (this.audio) this.audio.volume = this.targetVolume;
-        if (this.fadeInterval) clearInterval(this.fadeInterval);
-      } else {
-        if (this.audio) this.audio.volume = vol;
-      }
-    }, 50);
-  }
-
-  fadeOut() {
-    if (!this.audio) return;
-    if (this.fadeInterval) clearInterval(this.fadeInterval);
-    
-    let vol = this.audio.volume;
-    this.fadeInterval = setInterval(() => {
-      vol -= 0.01;
-      if (vol <= 0) {
-        if (this.audio) {
-          this.audio.volume = 0;
-          this.audio.pause();
-        }
-        if (this.fadeInterval) clearInterval(this.fadeInterval);
-      } else {
-        if (this.audio) this.audio.volume = vol;
-      }
-    }, 50);
+  private cancelCurrentFade() {
+    if (this.cancelFade) {
+      this.cancelFade();
+      this.cancelFade = null;
+    }
   }
 }
 
 export const ambientAudio = new AmbientManager();
-// ------------------------------
 
+// ============================================================
+// stopAllAudio — fade-out everything gracefully, then resume ambient
+// ============================================================
 export function stopAllAudio() {
+  // Cancel any active foreground fade
+  if (activeFadeCancel) {
+    activeFadeCancel();
+    activeFadeCancel = null;
+  }
+
   activeAudios.forEach((audio) => {
-    audio.pause();
-    audio.currentTime = 0;
+    fadeVolume(audio, audio.volume, 0, AUDIO_VOLUMES.fadeOutMs, () => {
+      audio.pause();
+      audio.currentTime = 0;
+    });
   });
   activeAudios.clear();
   ambientAudio.play();
 }
 
+// ============================================================
+// useAudioController — hook for components to play/stop audio
+// with automatic fade in/out and configurable volume
+// ============================================================
 export function useAudioController() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const cancelFadeRef = useRef<(() => void) | null>(null);
 
   const play = useCallback((src: string, options?: { loop?: boolean; volume?: number }) => {
+    // Fade-out & stop any currently active audio
     stopAllAudio();
     ambientAudio.pause(); // Auto-duck ambient music
 
+    const targetVolume = options?.volume ?? 0.7;
     const audio = new Audio(src);
     audio.loop = options?.loop ?? false;
-    audio.volume = options?.volume ?? 0.7;
+    audio.volume = 0; // Start silent for fade-in
     audioRef.current = audio;
     activeAudios.add(audio);
 
@@ -118,40 +157,26 @@ export function useAudioController() {
       console.warn('Audio play blocked by browser policy:', err);
     });
 
+    // Fade in to target volume
+    cancelFadeRef.current = fadeVolume(audio, 0, targetVolume, AUDIO_VOLUMES.fadeInMs);
+    activeFadeCancel = cancelFadeRef.current;
+
     return audio;
   }, []);
 
   const stop = useCallback(() => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      activeAudios.delete(audioRef.current);
-      audioRef.current = null;
-      
-      if (activeAudios.size === 0) {
-        ambientAudio.play();
-      }
+    // Cancel any in-progress fade
+    if (cancelFadeRef.current) {
+      cancelFadeRef.current();
+      cancelFadeRef.current = null;
     }
-  }, []);
 
-  const fadeOut = useCallback((duration: number = 1000) => {
     const audio = audioRef.current;
-    if (!audio) return;
-
-    const startVolume = audio.volume;
-    const steps = 20;
-    const stepDuration = duration / steps;
-    const volumeStep = startVolume / steps;
-    let currentStep = 0;
-
-    const interval = setInterval(() => {
-      currentStep++;
-      audio.volume = Math.max(0, startVolume - volumeStep * currentStep);
-      if (currentStep >= steps) {
-        clearInterval(interval);
+    if (audio) {
+      // Fade out then clean up
+      cancelFadeRef.current = fadeVolume(audio, audio.volume, 0, AUDIO_VOLUMES.fadeOutMs, () => {
         audio.pause();
         audio.currentTime = 0;
-        audio.volume = startVolume;
         activeAudios.delete(audio);
         if (audioRef.current === audio) {
           audioRef.current = null;
@@ -159,12 +184,38 @@ export function useAudioController() {
         if (activeAudios.size === 0) {
           ambientAudio.play();
         }
+      });
+    }
+  }, []);
+
+  const fadeOut = useCallback((duration: number = 1000) => {
+    // Cancel any in-progress fade
+    if (cancelFadeRef.current) {
+      cancelFadeRef.current();
+      cancelFadeRef.current = null;
+    }
+
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    cancelFadeRef.current = fadeVolume(audio, audio.volume, 0, duration, () => {
+      audio.pause();
+      audio.currentTime = 0;
+      activeAudios.delete(audio);
+      if (audioRef.current === audio) {
+        audioRef.current = null;
       }
-    }, stepDuration);
+      if (activeAudios.size === 0) {
+        ambientAudio.play();
+      }
+    });
   }, []);
 
   useEffect(() => {
     return () => {
+      if (cancelFadeRef.current) {
+        cancelFadeRef.current();
+      }
       if (audioRef.current) {
         audioRef.current.pause();
         activeAudios.delete(audioRef.current);

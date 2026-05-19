@@ -24,7 +24,7 @@ export default function ScreenJury() {
       <div className="absolute bottom-10 left-10 w-80 h-80 rounded-full opacity-20 animate-breathe pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(242,117,7,0.15) 0%, transparent 70%)' }} />
 
-      <div className="relative z-10 flex flex-col items-center px-6 w-full max-w-6xl">
+      <div className="relative z-10 flex flex-col items-center px-6 w-full max-w-7xl 2xl:max-w-[1400px]">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -44,14 +44,14 @@ export default function ScreenJury() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-5xl md:text-6xl font-bold text-text-dark mb-10 tracking-tight text-center"
+          className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-text-dark mb-10 tracking-tight text-center"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Jurados
         </motion.h2>
 
         {/* Cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-10 w-full">
           {JURORS.map((juror, index) => (
             <motion.div
               key={index}
@@ -61,11 +61,11 @@ export default function ScreenJury() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
               whileHover={{ y: -8, transition: { duration: 0.3 } }}
-              className="glass-strong rounded-2xl p-6 flex flex-col items-center text-center animate-float-slow group"
+              className="glass-strong rounded-2xl p-6 md:p-8 xl:p-10 flex flex-col items-center text-center animate-float-slow group"
               style={{ animationDelay: `${index * 0.8}s` }}
             >
               {/* Photo placeholder */}
-              <div className="w-28 h-28 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center mb-5 overflow-hidden border-2 border-white/60 shadow-md group-hover:shadow-lg group-hover:border-orange-primary/30 transition-all duration-500">
+              <div className="w-28 h-28 md:w-36 md:h-36 xl:w-48 xl:h-48 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center mb-5 xl:mb-8 overflow-hidden border-2 border-white/60 shadow-md group-hover:shadow-lg group-hover:border-orange-primary/30 transition-all duration-500">
                 <img
                   src={juror.image}
                   alt={juror.name}
@@ -79,12 +79,12 @@ export default function ScreenJury() {
               </div>
 
               {/* Name */}
-              <h3 className="text-lg font-bold text-text-dark mb-2 tracking-tight">
+              <h3 className="text-xl md:text-2xl xl:text-3xl font-bold text-text-dark mb-2 tracking-tight">
                 {juror.name}
               </h3>
 
               {/* Focus */}
-              <p className="text-sm font-medium text-orange-primary mb-3 leading-snug">
+              <p className="text-base md:text-lg xl:text-xl font-medium text-orange-primary mb-3 xl:mb-5 leading-snug">
                 {juror.focus}
               </p>
 
@@ -92,7 +92,7 @@ export default function ScreenJury() {
               <div className="w-12 h-0.5 rounded-full bg-gradient-to-r from-orange-primary/30 to-transparent mb-3" />
 
               {/* Experience */}
-              <p className="text-xs text-text-mid leading-relaxed">
+              <p className="text-sm md:text-base xl:text-lg text-text-mid leading-relaxed">
                 {juror.experience}
               </p>
             </motion.div>
