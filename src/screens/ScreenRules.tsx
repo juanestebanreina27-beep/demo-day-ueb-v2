@@ -3,11 +3,11 @@ import { RULES, CRITERIA } from '../data/content';
 import { Shuffle, Clock, MessageSquare, CheckCircle, Trophy, Scale, Target } from 'lucide-react';
 
 const iconMap: Record<string, React.ReactNode> = {
-  Shuffle: <Shuffle className="w-5 h-5 md:w-6 md:h-6 xl:w-8 xl:h-8" />,
-  Clock: <Clock className="w-5 h-5 md:w-6 md:h-6 xl:w-8 xl:h-8" />,
-  MessageSquare: <MessageSquare className="w-5 h-5 md:w-6 md:h-6 xl:w-8 xl:h-8" />,
-  CheckCircle: <CheckCircle className="w-5 h-5 md:w-6 md:h-6 xl:w-8 xl:h-8" />,
-  Trophy: <Trophy className="w-5 h-5 md:w-6 md:h-6 xl:w-8 xl:h-8" />,
+  Shuffle: <Shuffle className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6" />,
+  Clock: <Clock className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6" />,
+  MessageSquare: <MessageSquare className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6" />,
+  CheckCircle: <CheckCircle className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6" />,
+  Trophy: <Trophy className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6" />,
 };
 
 const ruleVariants: any = {
@@ -40,7 +40,7 @@ export default function ScreenRules() {
       <div className="absolute top-20 right-20 w-64 h-64 rounded-full opacity-20 animate-breathe pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(242,140,15,0.12) 0%, transparent 70%)' }} />
 
-      <div className="relative z-10 flex flex-col lg:flex-row items-start justify-center gap-8 px-8 w-full max-w-7xl 2xl:max-w-[1400px] h-full py-16">
+      <div className="relative z-10 flex flex-col lg:flex-row items-start justify-center gap-4 lg:gap-8 px-4 lg:px-8 w-full max-w-7xl 2xl:max-w-[1400px] h-full py-4 lg:py-8">
         {/* LEFT PANEL - Rules */}
         <div className="flex-1 flex flex-col justify-center h-full">
           <motion.div
@@ -61,13 +61,13 @@ export default function ScreenRules() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-bold text-text-dark mb-8 tracking-tight"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-text-dark mb-4 lg:mb-6 tracking-tight"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Reglas y Condiciones
           </motion.h2>
 
-          <div className="space-y-3">
+          <div className="space-y-2 lg:space-y-3">
             {RULES.map((rule, i) => (
               <motion.div
                 key={i}
@@ -76,14 +76,14 @@ export default function ScreenRules() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
-                className="flex items-start gap-4 xl:gap-6 p-4 md:p-6 xl:p-8 rounded-xl glass hover:glass-orange transition-all duration-300 group"
+                className="flex items-start gap-3 lg:gap-4 p-3 lg:p-4 xl:p-5 rounded-xl glass hover:glass-orange transition-all duration-300 group"
               >
-                <div className="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 xl:w-16 xl:h-16 rounded-xl bg-gradient-to-br from-orange-primary to-orange-mid flex items-center justify-center text-white shadow-md shadow-orange-primary/15 group-hover:shadow-orange-primary/30 transition-shadow">
-                  {iconMap[rule.icon] || <CheckCircle className="w-5 h-5 md:w-6 md:h-6 xl:w-8 xl:h-8" />}
+                <div className="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 rounded-xl bg-gradient-to-br from-orange-primary to-orange-mid flex items-center justify-center text-white shadow-md shadow-orange-primary/15 group-hover:shadow-orange-primary/30 transition-shadow">
+                  {iconMap[rule.icon] || <CheckCircle className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6" />}
                 </div>
                 <div>
-                  <span className="text-base md:text-lg xl:text-xl font-bold text-text-dark">{rule.label}:</span>
-                  <span className="text-base md:text-lg xl:text-xl text-text-mid ml-1">{rule.detail}</span>
+                  <span className="text-sm md:text-base lg:text-lg font-bold text-text-dark">{rule.label}:</span>
+                  <span className="text-sm md:text-base lg:text-lg text-text-mid ml-1">{rule.detail}</span>
                 </div>
               </motion.div>
             ))}
@@ -113,13 +113,13 @@ export default function ScreenRules() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-bold text-text-dark mb-8 tracking-tight"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-text-dark mb-4 lg:mb-6 tracking-tight"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Criterios
           </motion.h2>
 
-          <div className="space-y-5">
+          <div className="space-y-3 lg:space-y-4">
             {CRITERIA.map((criterion, i) => (
               <motion.div
                 key={i}
@@ -130,13 +130,13 @@ export default function ScreenRules() {
                 viewport={{ once: true, amount: 0.3 }}
                 className="group"
               >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-base md:text-lg xl:text-xl font-semibold text-text-dark">{criterion.label}</span>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] md:text-xs xl:text-sm font-bold bg-orange-primary/10 text-orange-primary">
+                <div className="flex items-center justify-between mb-1 lg:mb-2">
+                  <span className="text-sm md:text-base lg:text-lg font-semibold text-text-dark">{criterion.label}</span>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] md:text-xs font-bold bg-orange-primary/10 text-orange-primary">
                     Evaluable
                   </span>
                 </div>
-                <div className="h-3 md:h-4 bg-gray-100 rounded-full overflow-hidden">
+                <div className="h-2 md:h-3 bg-gray-100 rounded-full overflow-hidden">
                   <motion.div
                     className="h-full rounded-full"
                     style={{
