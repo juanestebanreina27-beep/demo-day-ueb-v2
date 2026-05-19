@@ -51,7 +51,7 @@ export default function ScreenAgenda() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-5xl md:text-6xl font-bold text-text-dark mb-12 tracking-tight"
+          className="text-4xl md:text-5xl font-bold text-text-dark mb-8 tracking-tight"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Agenda
@@ -63,27 +63,27 @@ export default function ScreenAgenda() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          className="w-full space-y-3"
+          className="w-full space-y-2 max-w-xl mx-auto"
         >
           {AGENDA_ITEMS.map((item, index) => (
             <motion.div
               key={index}
               variants={itemVariant}
               whileHover={{ x: 8, transition: { duration: 0.2 } }}
-              className="group flex items-center gap-4 p-4 rounded-xl glass hover:glass-orange cursor-default transition-all duration-300"
+              className="group flex items-center gap-3 p-3 rounded-lg glass hover:glass-orange cursor-default transition-all duration-300"
             >
               {/* Number circle */}
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-orange-primary to-orange-mid flex items-center justify-center text-white text-sm font-bold shadow-md shadow-orange-primary/20">
+              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-orange-primary to-orange-mid flex items-center justify-center text-white text-xs font-bold shadow-sm shadow-orange-primary/20">
                 {index + 1}
               </div>
 
               {/* Text */}
-              <span className="flex-1 text-base font-medium text-text-dark group-hover:text-orange-mid transition-colors">
+              <span className="flex-1 text-sm md:text-base font-medium text-text-dark group-hover:text-orange-mid transition-colors">
                 {item}
               </span>
 
               {/* Arrow */}
-              <ChevronRight size={18} className="text-text-light group-hover:text-orange-primary transition-colors" />
+              <ChevronRight size={16} className="text-text-light group-hover:text-orange-primary transition-colors" />
             </motion.div>
           ))}
         </motion.div>

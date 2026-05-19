@@ -47,7 +47,7 @@ export default function ScreenHubTeam() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-text-dark mb-3 tracking-tight text-center"
+          className="text-4xl md:text-5xl lg:text-6xl font-bold text-text-dark mb-2 tracking-tight text-center"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Equipo del HUB
@@ -59,13 +59,13 @@ export default function ScreenHubTeam() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-base md:text-lg xl:text-xl text-text-mid mb-10 text-center max-w-2xl xl:max-w-4xl"
+          className="text-sm md:text-base text-text-mid mb-8 text-center max-w-2xl"
         >
           Conoce a quienes lideran e impulsan el ecosistema de emprendimiento e innovación en la Universidad El Bosque.
         </motion.p>
 
         {/* Cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-10 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 xl:gap-6 w-full max-w-5xl mx-auto">
           {HUB_MEMBERS.map((member, index) => (
             <motion.div
               key={index}
@@ -74,12 +74,12 @@ export default function ScreenHubTeam() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
-              whileHover={{ y: -8, transition: { duration: 0.3 } }}
-              className="glass-strong rounded-2xl p-6 md:p-8 xl:p-10 flex flex-col items-center text-center animate-float-slow group"
+              whileHover={{ y: -4, transition: { duration: 0.3 } }}
+              className="glass-strong rounded-xl p-5 flex flex-col items-center text-center animate-float-slow group"
               style={{ animationDelay: `${index * 0.8}s` }}
             >
               {/* Photo */}
-              <div className="w-28 h-28 md:w-36 md:h-36 xl:w-48 xl:h-48 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center mb-5 xl:mb-8 overflow-hidden border-2 border-white/60 shadow-md group-hover:shadow-lg group-hover:border-orange-primary/30 transition-all duration-500">
+              <div className="w-24 h-24 md:w-32 md:h-32 xl:w-36 xl:h-36 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center mb-4 overflow-hidden border-2 border-white/60 shadow-sm group-hover:shadow-md group-hover:border-orange-primary/30 transition-all duration-500">
                 <img
                   src={member.image}
                   alt={member.name}
@@ -87,26 +87,26 @@ export default function ScreenHubTeam() {
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
-                    target.parentElement!.innerHTML = `<div class="flex flex-col items-center justify-center w-full h-full text-gray-400"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="text-[9px] mt-1 opacity-50">${member.image}</span></div>`;
+                    target.parentElement!.innerHTML = `<div class="flex flex-col items-center justify-center w-full h-full text-gray-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>`;
                   }}
                 />
               </div>
 
               {/* Name */}
-              <h3 className="text-xl md:text-2xl xl:text-3xl font-bold text-text-dark mb-2 tracking-tight">
+              <h3 className="text-lg md:text-xl font-bold text-text-dark mb-1 tracking-tight">
                 {member.name}
               </h3>
 
               {/* Role */}
-              <p className="text-base md:text-lg xl:text-xl font-medium text-orange-primary mb-3 xl:mb-5 leading-snug">
+              <p className="text-sm md:text-base font-medium text-orange-primary mb-2 leading-snug">
                 {member.role}
               </p>
 
               {/* Divider */}
-              <div className="w-12 h-0.5 rounded-full bg-gradient-to-r from-orange-primary/30 to-transparent mb-3" />
+              <div className="w-10 h-0.5 rounded-full bg-gradient-to-r from-orange-primary/30 to-transparent mb-2" />
 
               {/* Description */}
-              <p className="text-sm md:text-base xl:text-lg text-text-mid leading-relaxed">
+              <p className="text-xs md:text-sm text-text-mid leading-relaxed">
                 {member.description}
               </p>
             </motion.div>
